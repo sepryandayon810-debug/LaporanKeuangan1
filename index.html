@@ -4,7 +4,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>KasBuku — Rekapan Pemasukan &amp; Pengeluaran</title>
   <meta name="description" content="Aplikasi rekapan pemasukan dan pengeluaran harian dalam 1 file HTML, CSS, dan JavaScript yang responsif di semua perangkat.">
-  <meta name="theme-color" content="#0F172A">
+  <meta name="theme-color" content="#111827" id="themeColorMeta">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="appleStatusBarMeta">
+  <meta name="apple-mobile-web-app-title" content="KasBuku">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230F172A'/%3E%3Crect x='128' y='96' width='256' height='320' rx='28' fill='none' stroke='%23F8FAFC' stroke-width='26'/%3E%3Cline x1='184' y1='96' x2='184' y2='416' stroke='%23F8FAFC' stroke-width='22'/%3E%3Cline x1='228' y1='196' x2='332' y2='196' stroke='%2322C55E' stroke-width='26' stroke-linecap='round'/%3E%3Cline x1='228' y1='264' x2='312' y2='264' stroke='%23F8FAFC' stroke-width='24' stroke-linecap='round'/%3E%3Cline x1='228' y1='332' x2='288' y2='332' stroke='%2394A3B8' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -103,8 +108,33 @@
       color: var(--text-primary);
       font-size: 14px;
       line-height: 1.55;
+      overscroll-behavior-y: contain;
+      -webkit-tap-highlight-color: transparent;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
+    }
+
+    .topbar, .sidebar, .mobile-bottom-nav, .btn, .nav-btn, .mobile-tab, .seg-btn {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .offline-banner {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 8px 16px;
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-bottom: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    .offline-banner.visible {
+      display: flex;
     }
 
     [data-theme="dark"] body {
@@ -1512,7 +1542,7 @@
       }
     }
   </style>
-<script src="/_aistudio-iframe.js?v=b4dec409"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.0.4/dist/html2canvas-pro.min.js" integrity="sha384-o5pmYZiuPzDOMe4kzsNTJgIO+GR+a8k+9HFsHv+7q8aIhwuzT0fp0/T/L32ogwFE" crossorigin="anonymous"></script><style>.aistudio-hover-highlight { box-shadow: inset 0 0 0 0.5px white, inset 0 0 0 1.5px rgba(128,128,128,0.6) !important; }.aistudio-active-highlight { outline: 2px solid #87a9ff !important; outline-offset: -2px !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.3), inset 0 0 0 0.5px rgba(0,0,0,0.3) !important; }.aistudio-generating-blur { filter: blur(5px) grayscale(100%) brightness(28%) !important; transition: filter 0.3s ease; }#aistudio-focus-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: #87a9ff; border-radius: 12px; z-index: 10000; padding: 8px; color: #32302c; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }#aistudio-hover-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: rgba(128,128,128,0.6); border-radius: 12px; z-index: 10000; padding: 8px; color: white; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }.aistudio-img-icon { display: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }.aistudio-img-icon.visible { display: inline-flex; }#aistudio-focus-mode-tag .aistudio-img-icon { position: relative; width: 26px; height: 26px; background: #32302c; border-radius: 6px; margin: -4px -4px -4px 0; }#aistudio-focus-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-hover-mode-tag .aistudio-img-icon { position: relative; width: 18px; height: 18px; margin-left: 4px; }#aistudio-hover-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-focus-mode-tag .aistudio-img-icon:hover, #aistudio-hover-mode-tag .aistudio-img-icon:hover { background: #424242 !important; }#aistudio-focus-mode-tag .aistudio-img-icon:active, #aistudio-hover-mode-tag .aistudio-img-icon:active { background: #393f51 !important; }</style></head>
+<script src="/_aistudio-iframe.js?v=b4dec409"></script><script src="https://cdn.jsdelivr.net/npm/html2canvas-pro@2.0.4/dist/html2canvas-pro.min.js" integrity="sha384-o5pmYZiuPzDOMe4kzsNTJgIO+GR+a8k+9HFsHv+7q8aIhwuzT0fp0/T/L32ogwFE" crossorigin="anonymous"></script><style>.aistudio-hover-highlight { box-shadow: inset 0 0 0 0.5px white, inset 0 0 0 1.5px rgba(128,128,128,0.6) !important; }.aistudio-active-highlight { outline: 2px solid #87a9ff !important; outline-offset: -2px !important; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.3), inset 0 0 0 0.5px rgba(0,0,0,0.3) !important; }.aistudio-generating-blur { filter: blur(5px) grayscale(100%) brightness(28%) !important; transition: filter 0.3s ease; }#aistudio-focus-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: #87a9ff; border-radius: 12px; z-index: 10000; padding: 8px; color: #32302c; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }#aistudio-hover-mode-tag { position: absolute; display: none; align-items: center; gap: 4px; background: rgba(128,128,128,0.6); border-radius: 12px; z-index: 10000; padding: 8px; color: white; font-family: Inter, sans-serif; font-size: 14px; font-style: normal; font-weight: 500; line-height: 21px; pointer-events: none; }.aistudio-img-icon { display: none; vertical-align: middle; pointer-events: auto; cursor: pointer; }.aistudio-img-icon.visible { display: inline-flex; }#aistudio-focus-mode-tag .aistudio-img-icon { position: relative; width: 26px; height: 26px; background: #32302c; border-radius: 6px; margin: -4px -4px -4px 0; }#aistudio-focus-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 4px; left: 4px; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-hover-mode-tag .aistudio-img-icon { position: relative; width: 18px; height: 18px; margin-left: 4px; }#aistudio-hover-mode-tag .aistudio-img-icon::before { content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; background-color: white; -webkit-mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); -webkit-mask-size: contain; -webkit-mask-repeat: no-repeat; mask-image: url("https://fonts.gstatic.com/s/i/short-term/release/googlesymbols/edit_fix_auto/default/24px.svg"); mask-size: contain; mask-repeat: no-repeat; }#aistudio-focus-mode-tag .aistudio-img-icon:hover, #aistudio-hover-mode-tag .aistudio-img-icon:hover { background: #424242 !important; }#aistudio-focus-mode-tag .aistudio-img-icon:active, #aistudio-hover-mode-tag .aistudio-img-icon:active { background: #393f51 !important; }</style><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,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"><link rel="manifest" href="blob:https://ais-dev-eyky5zogfoj2q67pby6z6r-132099589232.asia-southeast1.run.app/31df171e-2ac1-4e96-9706-41e329b86613"></head>
 <body>
   <div class="app-shell">
     <!-- Desktop Sidebar -->
@@ -1548,6 +1578,10 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" class="theme-toggle-btn" id="sidebarInstallBtn" aria-label="Pasang sebagai aplikasi di perangkat" style="display: flex;">
+          <span>Pasang Aplikasi</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>
+        </button>
         <button type="button" class="theme-toggle-btn" id="sidebarThemeBtn" aria-label="Ubah tema tampilan">
           <span id="sidebarThemeLabel">Mode Terang</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="sidebarThemeIcon"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
@@ -1557,6 +1591,9 @@
 
     <!-- Main Workspace -->
     <div class="main-column">
+      <div class="offline-banner" id="offlineBanner" role="status">
+        Mode Offline — Semua catatan tetap tersimpan aman di perangkat ini.
+      </div>
       <header class="topbar">
         <div class="topbar-left">
           <div class="mobile-brand">
@@ -1750,6 +1787,24 @@
                 <button type="button" class="btn" id="selectAllCodeBtn" style="min-height: 36px; padding: 6px 12px;">Pilih Semua &amp; Salin</button>
               </div>
               <textarea id="sourceCodeTextarea" class="textarea mono" readonly="" rows="8" style="font-size: 12px; line-height: 1.45; resize: vertical;" aria-label="Kode HTML gabungan"></textarea>
+            </div>
+          </article>
+
+          <article class="panel" id="pwaInstallCard" style="display: block;">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Pasang di HP Seperti Aplikasi (Tanpa Android Studio)</h2>
+                <p class="panel-subtitle">Buka layar penuh tanpa bilah alamat browser langsung dari layar utama HP</p>
+              </div>
+            </div>
+            <div class="action-row">
+              <div class="action-row-info">
+                <div class="action-row-title">Mode Aplikasi Layar Penuh (PWA)</div>
+                <div class="action-row-desc" id="pwaStatusDesc">Setelah di-host di GitHub Pages, pasang ke layar utama Android atau iPhone agar muncul ikon aplikasi sendiri dan berjalan layar penuh.</div>
+              </div>
+              <div class="action-row-controls">
+                <button type="button" class="btn btn-primary" id="settingsInstallBtn">Cara Pasang di HP</button>
+              </div>
             </div>
           </article>
 
@@ -1961,6 +2016,22 @@
       <div class="modal-foot">
         <button type="button" class="btn" id="cancelConfirmBtn">Batal</button>
         <button type="button" class="btn btn-danger" id="acceptConfirmBtn">Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Panduan Pasang di HP (Mode Aplikasi) -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle">
+    <div class="modal-dialog" style="max-width: 440px;">
+      <div class="modal-head">
+        <h2 id="installModalTitle">Pasang KasBuku di Layar Utama</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="closeInstallModalBtn" aria-label="Tutup dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body" id="installModalBody"></div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-primary" id="doneInstallModalBtn">Mengerti</button>
       </div>
     </div>
   </div>
@@ -2256,6 +2327,11 @@
       function applyTheme() {
         const isDark = state.settings.theme === 'dark';
         document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+        const themeMeta = document.getElementById('themeColorMeta');
+        const appleMeta = document.getElementById('appleStatusBarMeta');
+        if (themeMeta) themeMeta.setAttribute('content', isDark ? '#111827' : '#FFFFFF');
+        if (appleMeta) appleMeta.setAttribute('content', isDark ? 'black-translucent' : 'default');
+
         const label = document.getElementById('sidebarThemeLabel');
         const icon = document.getElementById('sidebarThemeIcon');
         const settingsBtn = document.getElementById('settingsThemeBtn');
@@ -3514,8 +3590,234 @@
             closeTxModal();
             closeBudgetModal();
             closeConfirm();
+            closeInstallModal();
           }
         });
+
+        // PWA Install buttons & modal
+        document.getElementById('sidebarInstallBtn').addEventListener('click', triggerInstallFlow);
+        document.getElementById('settingsInstallBtn').addEventListener('click', triggerInstallFlow);
+        document.getElementById('closeInstallModalBtn').addEventListener('click', closeInstallModal);
+        document.getElementById('doneInstallModalBtn').addEventListener('click', closeInstallModal);
+        document.getElementById('installModal').addEventListener('click', function (e) {
+          if (e.target.id === 'installModal') closeInstallModal();
+        });
+      }
+
+      /* =====================================================================
+         Self-Contained PWA (Standalone Manifest, Canvas PNG Icons, Offline)
+         ===================================================================== */
+      const pwaState = {
+        deferredPrompt: null,
+        parentCanInstall: false,
+        isInstalled: false
+      };
+
+      function createCanvasIconDataUrl(size, isMaskable) {
+        try {
+          const canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return '';
+
+          ctx.fillStyle = '#0F172A';
+          ctx.fillRect(0, 0, size, size);
+
+          const scale = isMaskable ? 0.68 : 0.84;
+          const pad = (size * (1 - scale)) / 2;
+          const s = size * scale;
+
+          ctx.strokeStyle = '#F8FAFC';
+          ctx.lineWidth = Math.max(4, s * 0.06);
+          ctx.lineJoin = 'round';
+          ctx.strokeRect(pad + s * 0.22, pad + s * 0.14, s * 0.56, s * 0.72);
+
+          ctx.beginPath();
+          ctx.moveTo(pad + s * 0.36, pad + s * 0.14);
+          ctx.lineTo(pad + s * 0.36, pad + s * 0.86);
+          ctx.stroke();
+
+          ctx.lineCap = 'round';
+          ctx.strokeStyle = '#22C55E';
+          ctx.beginPath();
+          ctx.moveTo(pad + s * 0.46, pad + s * 0.36);
+          ctx.lineTo(pad + s * 0.67, pad + s * 0.36);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#F8FAFC';
+          ctx.beginPath();
+          ctx.moveTo(pad + s * 0.46, pad + s * 0.51);
+          ctx.lineTo(pad + s * 0.64, pad + s * 0.51);
+          ctx.stroke();
+
+          ctx.strokeStyle = '#94A3B8';
+          ctx.beginPath();
+          ctx.moveTo(pad + s * 0.46, pad + s * 0.66);
+          ctx.lineTo(pad + s * 0.59, pad + s * 0.66);
+          ctx.stroke();
+
+          return canvas.toDataURL('image/png');
+        } catch (err) {
+          return '';
+        }
+      }
+
+      function injectStandalonePWAManifest() {
+        const icon180 = createCanvasIconDataUrl(180, false);
+        const icon192 = createCanvasIconDataUrl(192, false);
+        const icon512 = createCanvasIconDataUrl(512, false);
+        const iconMaskable = createCanvasIconDataUrl(512, true);
+
+        if (icon180) {
+          const appleLink = document.createElement('link');
+          appleLink.rel = 'apple-touch-icon';
+          appleLink.sizes = '180x180';
+          appleLink.href = icon180;
+          document.head.appendChild(appleLink);
+        }
+
+        if (window.location.protocol !== 'file:' && icon192 && icon512) {
+          const basePath = window.location.pathname.replace(/[^/]*$/, '') || '/';
+          const manifest = {
+            id: basePath,
+            name: 'KasBuku — Rekapan Pemasukan & Pengeluaran',
+            short_name: 'KasBuku',
+            description: 'Rekapan pemasukan dan pengeluaran responsif untuk semua perangkat.',
+            start_url: window.location.href,
+            scope: basePath,
+            display: 'standalone',
+            background_color: '#F6F7F9',
+            theme_color: '#0F172A',
+            icons: [
+              { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any' },
+              { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any' },
+              { src: iconMaskable || icon512, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+            ]
+          };
+          const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+          const manifestLink = document.createElement('link');
+          manifestLink.rel = 'manifest';
+          manifestLink.href = URL.createObjectURL(blob);
+          document.head.appendChild(manifestLink);
+        }
+      }
+
+      function updateInstallUI() {
+        const isStandalone =
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true ||
+          pwaState.isInstalled;
+
+        const sidebarBtn = document.getElementById('sidebarInstallBtn');
+        const settingsCard = document.getElementById('pwaInstallCard');
+        const settingsBtn = document.getElementById('settingsInstallBtn');
+
+        if (isStandalone) {
+          if (sidebarBtn) sidebarBtn.style.display = 'none';
+          if (settingsCard) settingsCard.style.display = 'none';
+          return;
+        }
+
+        if (sidebarBtn) sidebarBtn.style.display = 'flex';
+        if (settingsCard) settingsCard.style.display = 'block';
+        if (settingsBtn) {
+          settingsBtn.textContent = (pwaState.deferredPrompt || pwaState.parentCanInstall)
+            ? 'Instal Aplikasi Sekarang'
+            : 'Cara Pasang di HP';
+        }
+      }
+
+      function openInstallModal() {
+        const ua = (navigator.userAgent || '').toLowerCase();
+        const isIOS = /iphone|ipad|ipod/.test(ua);
+        const body = document.getElementById('installModalBody');
+
+        if (isIOS) {
+          body.innerHTML =
+            '<p style="margin: 0; color: var(--text-secondary);">Pasang KasBuku di iPhone/iPad agar terbuka layar penuh seperti aplikasi asli:</p>' +
+            '<ol class="steps-list" style="margin-top: 4px;">' +
+              '<li>Buka tautan GitHub Pages Anda di browser <strong>Safari</strong>.</li>' +
+              '<li>Ketuk tombol <strong>Bagikan (Share)</strong> di bagian bawah layar.</li>' +
+              '<li>Pilih <strong>Tambah ke Layar Utama (Add to Home Screen)</strong> lalu ketuk <strong>Tambah</strong>.</li>' +
+            '</ol>';
+        } else {
+          body.innerHTML =
+            '<p style="margin: 0; color: var(--text-secondary);">Pasang KasBuku di Android agar memiliki ikon sendiri dan terbuka layar penuh tanpa bilah browser:</p>' +
+            '<ol class="steps-list" style="margin-top: 4px;">' +
+              '<li>Buka tautan GitHub Pages Anda di browser <strong>Google Chrome</strong>.</li>' +
+              '<li>Ketuk menu <strong>titik tiga (&vellip;)</strong> di pojok kanan atas Chrome.</li>' +
+              '<li>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>, lalu ketuk <strong>Tambahkan</strong>.</li>' +
+            '</ol>' +
+            '<p style="margin: 6px 0 0; font-size: 12.5px; color: var(--text-muted);">Setelah terpasang, buka KasBuku dari ikon di layar utama HP — tampilan akan otomatis layar penuh tanpa Android Studio.</p>';
+        }
+        document.getElementById('installModal').classList.add('open');
+      }
+
+      function closeInstallModal() {
+        document.getElementById('installModal').classList.remove('open');
+      }
+
+      async function triggerInstallFlow() {
+        if (pwaState.deferredPrompt) {
+          await pwaState.deferredPrompt.prompt();
+          const res = await pwaState.deferredPrompt.userChoice;
+          if (res && res.outcome === 'accepted') {
+            pwaState.isInstalled = true;
+            pwaState.deferredPrompt = null;
+            updateInstallUI();
+            showToast('KasBuku berhasil dipasang di perangkat Anda.');
+          }
+          return;
+        }
+        if (pwaState.parentCanInstall && window.parent !== window) {
+          window.parent.postMessage({ type: 'KASBUKU_PWA_TRIGGER' }, window.location.origin);
+          return;
+        }
+        openInstallModal();
+      }
+
+      function initPWAListeners() {
+        injectStandalonePWAManifest();
+
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          pwaState.deferredPrompt = e;
+          updateInstallUI();
+        });
+
+        window.addEventListener('appinstalled', function () {
+          pwaState.isInstalled = true;
+          pwaState.deferredPrompt = null;
+          updateInstallUI();
+        });
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== window.location.origin || !event.data) return;
+          if (event.data.type === 'KASBUKU_PWA_STATUS') {
+            pwaState.parentCanInstall = !!event.data.canInstall;
+            pwaState.isInstalled = !!event.data.installed;
+            updateInstallUI();
+          }
+        });
+
+        if (window.parent !== window) {
+          try {
+            window.parent.postMessage({ type: 'KASBUKU_PWA_QUERY' }, window.location.origin);
+          } catch (err) {
+            /* ignore cross-origin parent */
+          }
+        }
+
+        function syncOnlineBanner() {
+          const banner = document.getElementById('offlineBanner');
+          if (!banner) return;
+          banner.classList.toggle('visible', navigator.onLine === false);
+        }
+        window.addEventListener('online', syncOnlineBanner);
+        window.addEventListener('offline', syncOnlineBanner);
+        syncOnlineBanner();
+        updateInstallUI();
       }
 
       /* =====================================================================
@@ -3524,6 +3826,7 @@
       loadState();
       bindEvents();
       renderAll();
+      initPWAListeners();
       prefetchRawSingleFileSource();
     })();
   </script>
