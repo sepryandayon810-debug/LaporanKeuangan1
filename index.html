@@ -4,10 +4,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>KasBuku Keluarga — Rekapan Pemasukan &amp; Pengeluaran</title>
   <meta name="description" content="Aplikasi rekapan pemasukan dan pengeluaran keluarga dengan tampilan 3D modern, kelola anggota keluarga, dan pemetaan pengeluaran terbanyak dalam 1 file HTML.">
-  <meta name="theme-color" content="#EEF2F6" id="themeColorMeta">
+  <meta name="theme-color" content="#070B14" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="appleStatusBarMeta">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="appleStatusBarMeta">
   <meta name="apple-mobile-web-app-title" content="KasBuku">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B192C'/%3E%3Cstop offset='100%25' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='128' y='96' width='256' height='320' rx='28' fill='none' stroke='%23F8FAFC' stroke-width='26'/%3E%3Cline x1='184' y1='96' x2='184' y2='416' stroke='%23F8FAFC' stroke-width='22'/%3E%3Cline x1='228' y1='196' x2='332' y2='196' stroke='%2334D399' stroke-width='26' stroke-linecap='round'/%3E%3Cline x1='228' y1='264' x2='312' y2='264' stroke='%23F8FAFC' stroke-width='24' stroke-linecap='round'/%3E%3Cline x1='228' y1='332' x2='288' y2='332' stroke='%2394A3B8' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1651,16 +1651,25 @@
       animation: modalIn 180ms var(--ease);
     }
 
+    .modal-dialog > form {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow: hidden;
+    }
+
     @keyframes modalIn {
       from { opacity: 0; transform: translateY(14px) scale(0.975); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .modal-head {
+      flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 22px;
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
     }
 
@@ -1672,15 +1681,19 @@
     }
 
     .modal-body {
-      padding: 20px 22px;
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 18px 20px;
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 15px;
     }
 
     .modal-foot {
-      padding: 16px 22px;
+      flex-shrink: 0;
+      padding: 14px 20px calc(14px + env(safe-area-inset-bottom, 0px));
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -1987,9 +2000,13 @@
 
       .modal-dialog {
         max-width: 100%;
-        max-height: 92dvh;
+        max-height: 90dvh;
         border-radius: 22px 22px 0 0;
         border-bottom: 0;
+      }
+
+      .modal-foot .btn {
+        flex: 1;
       }
 
       .btn {
@@ -2062,8 +2079,8 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>
         </button>
         <button type="button" class="theme-toggle-btn" id="sidebarThemeBtn" aria-label="Ubah tema tampilan">
-          <span id="sidebarThemeLabel">Mode Gelap</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="sidebarThemeIcon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          <span id="sidebarThemeLabel">Mode Terang</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="sidebarThemeIcon"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
         </button>
       </div>
     </aside>
@@ -2367,7 +2384,7 @@
                   <option value="USD">USD ($)</option>
                   <option value="MYR">MYR (RM)</option>
                 </select>
-                <button type="button" class="btn" id="settingsThemeBtn">Beralih ke Mode Gelap</button>
+                <button type="button" class="btn" id="settingsThemeBtn">Beralih ke Mode Terang</button>
               </div>
             </div>
 
@@ -2418,7 +2435,7 @@
       </div>
       <form id="txForm" novalidate="">
         <div class="modal-body">
-          <input type="hidden" id="txIdInput" value="">
+          <input type="hidden" id="txIdInput">
 
           <div class="form-field">
             <span class="form-label">Jenis Transaksi</span>
@@ -2430,7 +2447,7 @@
 
           <div class="form-field">
             <span class="form-label" id="txMemberLabel">Pengeluaran Siapa?</span>
-            <div class="member-selector" id="txMemberSelector"><button type="button" class="member-chip active" data-pick-member="mem_ayah"><span class="avatar avatar-sm" style="background:#2563EB;">AY</span><span>Ayah</span></button><button type="button" class="member-chip" data-pick-member="mem_ibu"><span class="avatar avatar-sm" style="background:#EC4899;">IB</span><span>Ibu</span></button><button type="button" class="member-chip" data-pick-member="mem_kakak"><span class="avatar avatar-sm" style="background:#F59E0B;">KA</span><span>Kakak</span></button><button type="button" class="member-chip" data-pick-member="mem_adik"><span class="avatar avatar-sm" style="background:#7C3AED;">AD</span><span>Adik</span></button><button type="button" class="member-chip" data-pick-member="mem_bersama"><span class="avatar avatar-sm" style="background:#0D9488;">KB</span><span>Kas Bersama</span></button></div>
+            <div class="member-selector" id="txMemberSelector"></div>
           </div>
 
           <div class="form-field">
@@ -2456,7 +2473,7 @@
           <div class="form-row-2">
             <div class="form-field">
               <label class="form-label" for="txCategorySelect">Kategori</label>
-              <select id="txCategorySelect" class="select"><option value="Belanja Dapur &amp; Rumah">Belanja Dapur &amp; Rumah</option><option value="Makan &amp; Jajan">Makan &amp; Jajan</option><option value="Tagihan &amp; Utilitas">Tagihan &amp; Utilitas</option><option value="Sekolah &amp; Pendidikan">Sekolah &amp; Pendidikan</option><option value="Transportasi &amp; BBM">Transportasi &amp; BBM</option><option value="Cicilan &amp; Sewa">Cicilan &amp; Sewa</option><option value="Kesehatan">Kesehatan</option><option value="Rekreasi Keluarga">Rekreasi Keluarga</option><option value="Belanja Pribadi">Belanja Pribadi</option><option value="Pengeluaran Lainnya">Pengeluaran Lainnya</option><option value="Sewa &amp; Tempat Tinggal">Sewa &amp; Tempat Tinggal</option><option value="Belanja Kebutuhan">Belanja Kebutuhan</option><option value="Makan &amp; Minuman">Makan &amp; Minuman</option><option value="Transportasi">Transportasi</option><option value="Operasional Usaha">Operasional Usaha</option><option value="__custom__">+ Tambah Kategori Baru...</option></select>
+              <select id="txCategorySelect" class="select"></select>
             </div>
             <div class="form-field">
               <label class="form-label" for="txDateInput">Tanggal</label>
