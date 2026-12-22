@@ -545,20 +545,177 @@
       cursor: not-allowed;
     }
 
-    .period-select {
+    .period-trigger-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       border: 0;
+      border-radius: 9px;
       background: transparent;
       color: var(--text-primary);
       font-size: 13.5px;
       font-weight: 700;
-      padding: 6px 10px;
-      min-height: 34px;
+      padding: 6px 11px;
+      min-height: 36px;
       cursor: pointer;
+      transition: background-color 140ms var(--ease), color 140ms var(--ease);
     }
 
-    .period-select option {
+    .period-trigger-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .period-trigger-btn svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .period-trigger-btn .period-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--text-muted);
+    }
+
+    .cal-year-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+    }
+
+    .cal-year-step {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
       background: var(--bg-surface);
       color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease), transform 120ms var(--ease), border-color 140ms var(--ease);
+    }
+
+    .cal-year-step:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cal-year-step:active {
+      transform: scale(0.95);
+    }
+
+    .cal-year-input {
+      flex: 1;
+      min-width: 0;
+      text-align: center;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      padding: 8px 6px;
+      appearance: textfield;
+      -moz-appearance: textfield;
+    }
+
+    .cal-year-input::-webkit-outer-spin-button,
+    .cal-year-input::-webkit-inner-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    .cal-year-input:focus {
+      outline: none;
+      background: var(--bg-surface);
+      border-color: var(--accent);
+    }
+
+    .cal-year-hint {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .cal-months-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .cal-month-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-height: 56px;
+      padding: 8px 6px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 140ms var(--ease), background-color 140ms var(--ease), transform 120ms var(--ease), box-shadow 140ms var(--ease);
+    }
+
+    .cal-month-btn:hover {
+      border-color: var(--accent);
+      background: var(--bg-subtle);
+    }
+
+    .cal-month-btn:active {
+      transform: scale(0.97);
+    }
+
+    .cal-month-btn.is-today {
+      border-color: var(--accent);
+    }
+
+    .cal-month-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 8px 18px -8px rgba(13, 148, 136, 0.65);
+    }
+
+    .cal-month-name {
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .cal-month-sub {
+      font-size: 11px;
+      font-family: var(--font-mono);
+      color: var(--text-muted);
+      line-height: 1.2;
+    }
+
+    .cal-month-btn.has-data .cal-month-sub {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .cal-month-btn.active .cal-month-sub {
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .cal-modal-foot {
+      justify-content: space-between;
+    }
+
+    .cal-modal-foot .btn {
+      flex: 1;
     }
 
     .toolbar-meta {
@@ -2118,11 +2275,15 @@
       <main class="content-wrap">
         <!-- Shared Period Switcher -->
         <div class="workspace-toolbar" id="periodToolbar">
-          <div class="period-switcher" role="group" aria-label="Pilih periode bulan">
+          <div class="period-switcher" role="group" aria-label="Pilih periode bulan dan tahun">
             <button type="button" class="period-nav-btn" id="prevPeriodBtn" aria-label="Bulan sebelumnya">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
             </button>
-            <select id="periodSelect" class="period-select" aria-label="Periode rekapan"><option value="all">Semua Periode</option><option value="2026-12">Desember 2026</option><option value="2026-11">November 2026</option><option value="2026-10">Oktober 2026</option><option value="2026-09">September 2026</option><option value="2026-08">Agustus 2026</option><option value="2026-07">Juli 2026</option></select>
+            <button type="button" id="periodPickerBtn" class="period-trigger-btn" aria-haspopup="dialog" aria-controls="periodModal" aria-label="Buka kalender bulan dan tahun">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+              <span id="periodLabelText">Desember 2026</span>
+              <svg class="period-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
             <button type="button" class="period-nav-btn" id="nextPeriodBtn" aria-label="Bulan berikutnya">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </button>
@@ -2621,6 +2782,35 @@
     </div>
   </div>
 
+  <!-- MODAL: Kalender Bulan & Tahun Fleksibel -->
+  <div class="modal-backdrop" id="periodModal" role="dialog" aria-modal="true" aria-labelledby="periodModalTitle">
+    <div class="modal-dialog" style="max-width: 400px;">
+      <div class="modal-head">
+        <h2 id="periodModalTitle">Pilih Bulan &amp; Tahun</h2>
+        <button type="button" class="btn btn-ghost btn-icon" id="closePeriodModalBtn" aria-label="Tutup kalender">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="cal-year-bar">
+          <button type="button" class="cal-year-step" id="calPrevYearBtn" aria-label="Tahun sebelumnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <input type="number" id="calYearInput" class="cal-year-input" min="1900" max="2999" step="1" inputmode="numeric" aria-label="Ketik tahun">
+          <button type="button" class="cal-year-step" id="calNextYearBtn" aria-label="Tahun berikutnya">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+        <p class="cal-year-hint">Geser panah atau ketik angka tahun langsung untuk lompat ke tahun mana saja</p>
+        <div class="cal-months-grid" id="calMonthsGrid"></div>
+      </div>
+      <div class="modal-foot cal-modal-foot">
+        <button type="button" class="btn" id="calAllPeriodBtn">Semua Periode</button>
+        <button type="button" class="btn btn-primary" id="calTodayPeriodBtn">Bulan Ini</button>
+      </div>
+    </div>
+  </div>
+
   <div class="toast-region" id="toastRegion" aria-live="polite"></div>
 
   <script>
@@ -2714,6 +2904,7 @@
       const state = {
         view: 'overview',
         period: getCurrentMonthKey(),
+        pickerYear: new Date().getFullYear(),
         members: [],
         transactions: [],
         settings: {
@@ -3001,15 +3192,27 @@
       /* =====================================================================
          Data Queries & Family Mapping Aggregations
          ===================================================================== */
-      function getAvailableMonths() {
-        const set = new Set();
-        const cur = getCurrentMonthKey();
-        set.add(cur);
-        for (let i = 1; i <= 5; i++) set.add(shiftMonthKey(cur, -i));
+      function getMonthTransactionCounts() {
+        const counts = new Map();
         state.transactions.forEach(function (tx) {
-          if (tx.date && tx.date.length >= 7) set.add(tx.date.slice(0, 7));
+          if (tx.date && /^\d{4}-\d{2}/.test(tx.date)) {
+            const key = tx.date.slice(0, 7);
+            counts.set(key, (counts.get(key) || 0) + 1);
+          }
         });
-        return Array.from(set).sort().reverse();
+        return counts;
+      }
+
+      function getDefaultDateForCurrentPeriod() {
+        if (state.period === 'all' || state.period === getCurrentMonthKey() || !/^\d{4}-\d{2}$/.test(state.period)) {
+          return getTodayISO();
+        }
+        const parts = state.period.split('-');
+        const year = Number(parts[0]);
+        const month = Number(parts[1]);
+        const maxDay = new Date(year, month, 0).getDate();
+        const todayDay = Math.min(new Date().getDate(), maxDay);
+        return parts[0] + '-' + parts[1] + '-' + String(todayDay).padStart(2, '0');
       }
 
       function getPeriodTransactions() {
@@ -3159,17 +3362,11 @@
       }
 
       function renderPeriodControls() {
-        const select = document.getElementById('periodSelect');
-        const months = getAvailableMonths();
-        let html = '<option value="all">Semua Periode</option>';
-        months.forEach(function (m) {
-          html += '<option value="' + escapeHtml(m) + '">' + escapeHtml(formatMonthLabel(m)) + '</option>';
-        });
-        select.innerHTML = html;
-        if (state.period !== 'all' && months.indexOf(state.period) === -1) {
+        if (state.period !== 'all' && !/^\d{4}-\d{2}$/.test(state.period)) {
           state.period = getCurrentMonthKey();
         }
-        select.value = state.period;
+        const labelEl = document.getElementById('periodLabelText');
+        if (labelEl) labelEl.textContent = formatMonthLabel(state.period);
 
         const isAll = state.period === 'all';
         document.getElementById('prevPeriodBtn').disabled = isAll;
@@ -3810,7 +4007,7 @@
           setFormType('expense');
           document.getElementById('txAmountInput').value = '';
           document.getElementById('txDescInput').value = '';
-          document.getElementById('txDateInput').value = getTodayISO();
+          document.getElementById('txDateInput').value = getDefaultDateForCurrentPeriod();
           document.getElementById('txMethodSelect').value = 'Transfer Bank';
           document.getElementById('txNoteInput').value = '';
           document.getElementById('txCustomCategoryInput').value = '';
@@ -4201,9 +4398,12 @@
         if (srcPanel) srcPanel.style.display = 'none';
         const srcTa = clone.querySelector('#sourceCodeTextarea');
         if (srcTa) srcTa.textContent = '';
-        ['wallet3dCard', 'overviewFamilyMap', 'cashflowChart', 'chartDetailBar', 'recentTxContainer', 'filteredSummaryStrip', 'fullLedgerContainer', 'familyRosterContainer', 'familyExpenseRanking', 'familyIncomeRanking', 'budgetStatusBody', 'analyticsExpenseCats', 'analyticsIncomeCats', 'toastRegion'].forEach(function (id) {
+        ['wallet3dCard', 'overviewFamilyMap', 'cashflowChart', 'chartDetailBar', 'recentTxContainer', 'filteredSummaryStrip', 'fullLedgerContainer', 'familyRosterContainer', 'familyExpenseRanking', 'familyIncomeRanking', 'budgetStatusBody', 'analyticsExpenseCats', 'analyticsIncomeCats', 'calMonthsGrid', 'toastRegion'].forEach(function (id) {
           const node = clone.querySelector('#' + id);
           if (node) node.innerHTML = '';
+        });
+        clone.querySelectorAll('.modal-backdrop.open').forEach(function (m) {
+          m.classList.remove('open');
         });
         return '<!DOCTYPE html>\n' + clone.outerHTML;
       }
@@ -4448,6 +4648,71 @@
         document.getElementById('installModal').classList.remove('open');
       }
 
+      function clampCalendarYear(year) {
+        const num = parseInt(year, 10);
+        if (!isFinite(num)) return new Date().getFullYear();
+        return Math.max(1900, Math.min(2999, num));
+      }
+
+      function renderPeriodModalGrid() {
+        const yearInput = document.getElementById('calYearInput');
+        if (yearInput && document.activeElement !== yearInput) {
+          yearInput.value = String(state.pickerYear);
+        }
+
+        const counts = getMonthTransactionCounts();
+        const todayKey = getCurrentMonthKey();
+        const grid = document.getElementById('calMonthsGrid');
+        let html = '';
+
+        for (let m = 1; m <= 12; m++) {
+          const key = String(state.pickerYear).padStart(4, '0') + '-' + String(m).padStart(2, '0');
+          const count = counts.get(key) || 0;
+          const isActive = state.period === key;
+          const isToday = key === todayKey;
+          const cls = 'cal-month-btn' +
+            (isActive ? ' active' : '') +
+            (isToday ? ' is-today' : '') +
+            (count > 0 ? ' has-data' : '');
+
+          const subText = count > 0 ? (count + ' trx') : (isToday ? 'Bulan ini' : '—');
+          html +=
+            '<button type="button" class="' + cls + '" data-cal-month="' + key + '" aria-label="Pilih ' + escapeHtml(MONTH_NAMES_ID[m - 1] + ' ' + state.pickerYear) + '">' +
+              '<span class="cal-month-name">' + escapeHtml(MONTH_SHORT_ID[m - 1]) + '</span>' +
+              '<span class="cal-month-sub">' + escapeHtml(subText) + '</span>' +
+            '</button>';
+        }
+        grid.innerHTML = html;
+
+        const allBtn = document.getElementById('calAllPeriodBtn');
+        if (allBtn) {
+          allBtn.classList.toggle('btn-primary', state.period === 'all');
+        }
+      }
+
+      function openPeriodModal() {
+        if (/^\d{4}-\d{2}$/.test(state.period)) {
+          state.pickerYear = clampCalendarYear(state.period.slice(0, 4));
+        } else {
+          state.pickerYear = new Date().getFullYear();
+        }
+        const yearInput = document.getElementById('calYearInput');
+        if (yearInput) yearInput.value = String(state.pickerYear);
+        renderPeriodModalGrid();
+        document.getElementById('periodModal').classList.add('open');
+      }
+
+      function closePeriodModal() {
+        document.getElementById('periodModal').classList.remove('open');
+      }
+
+      function applySelectedPeriod(periodKey) {
+        state.period = periodKey;
+        state.selectedChartMonth = periodKey === 'all' ? getCurrentMonthKey() : periodKey;
+        closePeriodModal();
+        renderAll();
+      }
+
       async function triggerInstallFlow() {
         if (pwaState.deferredPrompt) {
           await pwaState.deferredPrompt.prompt();
@@ -4535,10 +4800,46 @@
         document.getElementById('sidebarThemeBtn').addEventListener('click', toggleTheme);
         document.getElementById('settingsThemeBtn').addEventListener('click', toggleTheme);
 
-        document.getElementById('periodSelect').addEventListener('change', function (e) {
-          state.period = e.target.value;
-          state.selectedChartMonth = state.period === 'all' ? getCurrentMonthKey() : state.period;
-          renderAll();
+        document.getElementById('periodPickerBtn').addEventListener('click', openPeriodModal);
+        document.getElementById('closePeriodModalBtn').addEventListener('click', closePeriodModal);
+        document.getElementById('periodModal').addEventListener('click', function (e) {
+          if (e.target.id === 'periodModal') closePeriodModal();
+        });
+        document.getElementById('calPrevYearBtn').addEventListener('click', function () {
+          state.pickerYear = clampCalendarYear(state.pickerYear - 1);
+          document.getElementById('calYearInput').value = String(state.pickerYear);
+          renderPeriodModalGrid();
+        });
+        document.getElementById('calNextYearBtn').addEventListener('click', function () {
+          state.pickerYear = clampCalendarYear(state.pickerYear + 1);
+          document.getElementById('calYearInput').value = String(state.pickerYear);
+          renderPeriodModalGrid();
+        });
+        document.getElementById('calYearInput').addEventListener('input', function (e) {
+          const raw = e.target.value.trim();
+          if (/^\d{4}$/.test(raw)) {
+            const y = parseInt(raw, 10);
+            if (y >= 1900 && y <= 2999) {
+              state.pickerYear = y;
+              renderPeriodModalGrid();
+            }
+          }
+        });
+        document.getElementById('calYearInput').addEventListener('blur', function (e) {
+          state.pickerYear = clampCalendarYear(e.target.value);
+          e.target.value = String(state.pickerYear);
+          renderPeriodModalGrid();
+        });
+        document.getElementById('calMonthsGrid').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-cal-month]');
+          if (!btn) return;
+          applySelectedPeriod(btn.getAttribute('data-cal-month'));
+        });
+        document.getElementById('calAllPeriodBtn').addEventListener('click', function () {
+          applySelectedPeriod('all');
+        });
+        document.getElementById('calTodayPeriodBtn').addEventListener('click', function () {
+          applySelectedPeriod(getCurrentMonthKey());
         });
         document.getElementById('prevPeriodBtn').addEventListener('click', function () {
           if (state.period === 'all') return;
@@ -4764,6 +5065,7 @@
             closeBudgetModal();
             closeConfirm();
             closeInstallModal();
+            closePeriodModal();
           }
         });
       }
