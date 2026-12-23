@@ -4,10 +4,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>KasBuku Keluarga — Rekapan Pemasukan &amp; Pengeluaran</title>
   <meta name="description" content="Aplikasi rekapan pemasukan dan pengeluaran keluarga dengan tampilan 3D modern, kelola anggota keluarga, dan pemetaan pengeluaran terbanyak dalam 1 file HTML.">
-  <meta name="theme-color" content="#EEF2F6" id="themeColorMeta">
+  <meta name="theme-color" content="#070B14" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="appleStatusBarMeta">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="appleStatusBarMeta">
   <meta name="apple-mobile-web-app-title" content="KasBuku">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B192C'/%3E%3Cstop offset='100%25' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='128' y='96' width='256' height='320' rx='28' fill='none' stroke='%23F8FAFC' stroke-width='26'/%3E%3Cline x1='184' y1='96' x2='184' y2='416' stroke='%23F8FAFC' stroke-width='22'/%3E%3Cline x1='228' y1='196' x2='332' y2='196' stroke='%2334D399' stroke-width='26' stroke-linecap='round'/%3E%3Cline x1='228' y1='264' x2='312' y2='264' stroke='%23F8FAFC' stroke-width='24' stroke-linecap='round'/%3E%3Cline x1='228' y1='332' x2='288' y2='332' stroke='%2394A3B8' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -485,6 +485,18 @@
       padding: 8px;
       min-width: 38px;
       min-height: 38px;
+    }
+
+    .btn-cloud {
+      padding: 8px 12px;
+      min-height: 38px;
+      font-size: 12.5px;
+    }
+
+    .btn-cloud.connected {
+      border-color: rgba(13, 148, 136, 0.45);
+      color: var(--accent);
+      background: rgba(13, 148, 136, 0.08);
     }
 
     .btn svg {
@@ -2232,7 +2244,7 @@
 
       <div class="sidebar-footer">
         <button type="button" class="theme-toggle-btn" id="sidebarCloudBtn" aria-label="Sinkronisasi Cloud Keluarga" style="display: flex;">
-          <span id="sidebarCloudLabel">Sinkron Cloud</span>
+          <span id="sidebarCloudLabel">Cloud · Sepryanda</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
         </button>
         <button type="button" class="theme-toggle-btn" id="sidebarInstallBtn" aria-label="Pasang sebagai aplikasi di perangkat" style="display: flex;">
@@ -2240,8 +2252,8 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>
         </button>
         <button type="button" class="theme-toggle-btn" id="sidebarThemeBtn" aria-label="Ubah tema tampilan">
-          <span id="sidebarThemeLabel">Mode Gelap</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="sidebarThemeIcon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
+          <span id="sidebarThemeLabel">Mode Terang</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="sidebarThemeIcon"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
         </button>
       </div>
     </aside>
@@ -2269,6 +2281,10 @@
         </div>
 
         <div class="topbar-right">
+          <button type="button" class="btn btn-cloud connected" id="topbarCloudBtn" aria-label="Sinkronisasi Cloud Keluarga">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+            <span id="topbarCloudLabel">Sepryanda</span>
+          </button>
           <button type="button" class="btn btn-primary" id="openAddModalBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
             <span>Catat</span>
@@ -2299,7 +2315,7 @@
         <section class="view-section active" id="view-overview" aria-label="Ringkasan keuangan keluarga">
           <!-- Interactive 3D Family Wallet Card -->
           <div class="hero-stage">
-            <div class="wallet-3d-card" id="wallet3dCard" style="--glare-x: 78%; --glare-y: 18%; transform: rotateX(0deg) rotateY(0deg);"></div>
+            <div class="wallet-3d-card" id="wallet3dCard"></div>
           </div>
 
           <div class="grid-2">
@@ -2361,7 +2377,7 @@
                 <button type="button" class="seg-btn" data-filter-type="expense">Pengeluaran</button>
               </div>
 
-              <select id="memberFilter" class="select filter-select" aria-label="Filter anggota keluarga"><option value="all">Semua Anggota</option><option value="mem_ayah">Ayah</option><option value="mem_ibu">Ibu</option><option value="mem_kakak">Kakak</option><option value="mem_adik">Adik</option><option value="mem_bersama">Kas Bersama</option></select>
+              <select id="memberFilter" class="select filter-select" aria-label="Filter anggota keluarga"><option value="all">Semua Anggota</option><option value="mem_adik">Adik</option><option value="mem_ayah">Ayah</option><option value="mem_bersama">Kas Bersama</option><option value="mem_ibu">Ibu</option><option value="mem_kakak">Kakak</option></select>
 
               <select id="categoryFilter" class="select filter-select" aria-label="Filter kategori"><option value="all">Semua Kategori</option><option value="Belanja Kebutuhan">Belanja Kebutuhan</option><option value="Bonus &amp; Komisi">Bonus &amp; Komisi</option><option value="Gaji &amp; Upah">Gaji &amp; Upah</option><option value="Makan &amp; Minuman">Makan &amp; Minuman</option><option value="Operasional Usaha">Operasional Usaha</option><option value="Penjualan &amp; Usaha">Penjualan &amp; Usaha</option><option value="Proyek Freelance">Proyek Freelance</option><option value="Sewa &amp; Tempat Tinggal">Sewa &amp; Tempat Tinggal</option><option value="Tagihan &amp; Utilitas">Tagihan &amp; Utilitas</option><option value="Transportasi">Transportasi</option></select>
 
@@ -2463,13 +2479,13 @@
             </div>
             <div class="action-row">
               <div class="action-row-info">
-                <div class="action-row-title" id="cloudSyncTitle">Siap Pindah ke Database Cloud</div>
-                <div class="action-row-desc" id="cloudSyncDesc">Saat ini tersimpan 25 transaksi dan 5 anggota di perangkat ini. Masuk dengan Google untuk memindahkan seluruh data ke cloud tanpa menghilangkan catatan lama.</div>
+                <div class="action-row-title" id="cloudSyncTitle">Terhubung ke Cloud · Sepryanda Yon</div>
+                <div class="action-row-desc" id="cloudSyncDesc">Akun sepryandayon810@gmail.com aktif. Seluruh catatan (25 transaksi · 5 anggota) tersimpan aman di database cloud dan tersinkron otomatis.</div>
               </div>
               <div class="action-row-controls" id="cloudSyncControls">
-                <button type="button" class="btn btn-primary" id="cloudSignInBtn" style="display: inline-flex;">Masuk Google &amp; Pindahkan Data</button>
-                <button type="button" class="btn" id="cloudMigrateBtn" style="display: none;">Sinkronkan Data Lokal</button>
-                <button type="button" class="btn" id="cloudSignOutBtn" style="display: none;">Keluar Akun</button>
+                <button type="button" class="btn btn-primary" id="cloudSignInBtn" style="display: none;">Masuk Google &amp; Pindahkan Data</button>
+                <button type="button" class="btn" id="cloudMigrateBtn" style="display: inline-flex;">Sinkronkan Data Lokal</button>
+                <button type="button" class="btn" id="cloudSignOutBtn" style="display: inline-flex;">Keluar Akun</button>
               </div>
             </div>
           </article>
@@ -2569,7 +2585,7 @@
                   <option value="USD">USD ($)</option>
                   <option value="MYR">MYR (RM)</option>
                 </select>
-                <button type="button" class="btn" id="settingsThemeBtn">Beralih ke Mode Gelap</button>
+                <button type="button" class="btn" id="settingsThemeBtn">Beralih ke Mode Terang</button>
               </div>
             </div>
 
@@ -2799,7 +2815,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div class="modal-body" id="installModalBody"><p style="margin: 0; color: var(--text-secondary);">Pasang KasBuku di Android agar tampil layar penuh tanpa bilah Chrome:</p><ol class="steps-list" style="margin-top: 4px;"><li>Pastikan menu <strong>Situs desktop</strong> di Chrome HP <strong>tidak dicentang</strong>.</li><li>Ketuk menu <strong>titik tiga (⋮)</strong> di pojok kanan atas Chrome.</li><li>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</li></ol></div>
+      <div class="modal-body" id="installModalBody"></div>
       <div class="modal-foot">
         <button type="button" class="btn btn-primary" id="doneInstallModalBtn">Mengerti</button>
       </div>
@@ -4909,12 +4925,16 @@
         const signOutBtn = document.getElementById('cloudSignOutBtn');
         const sidebarBtn = document.getElementById('sidebarCloudBtn');
         const sidebarLabel = document.getElementById('sidebarCloudLabel');
+        const topbarBtn = document.getElementById('topbarCloudBtn');
+        const topbarLabel = document.getElementById('topbarCloudLabel');
         if (!card) return;
 
         if (!cloudState.available) {
           if (sidebarBtn) sidebarBtn.style.display = 'none';
+          if (topbarBtn) topbarBtn.classList.remove('connected');
+          if (topbarLabel) topbarLabel.textContent = 'Cloud';
           title.textContent = 'Mode Penyimpanan Lokal Perangkat';
-          desc.textContent = 'Saat dibuka langsung dari file tunggal / GitHub Pages, data tersimpan di perangkat ini. Gunakan Cadangkan & Pulihkan JSON di bawah untuk memindahkan data ke aplikasi cloud.';
+          desc.textContent = 'Saat dibuka dari file tunggal / GitHub Pages, data tersimpan di HP ini. Untuk Sinkron Cloud otomatis, buka tautan Web App Cloud lalu Masuk Google (bisa pindahkan data lama via Cadangkan & Pulihkan JSON di bawah).';
           if (signInBtn) signInBtn.style.display = 'none';
           if (migrateBtn) migrateBtn.style.display = 'none';
           if (signOutBtn) signOutBtn.style.display = 'none';
@@ -4926,6 +4946,8 @@
         if (cloudState.signedIn && cloudState.user) {
           const shortName = (cloudState.user.displayName || 'Cloud').split(' ')[0];
           if (sidebarLabel) sidebarLabel.textContent = cloudState.syncing ? 'Menyinkronkan...' : ('Cloud · ' + shortName);
+          if (topbarBtn) topbarBtn.classList.add('connected');
+          if (topbarLabel) topbarLabel.textContent = cloudState.syncing ? 'Sinkron...' : shortName;
           title.textContent = cloudState.syncing
             ? 'Memindahkan & Menyinkronkan Data...'
             : ('Terhubung ke Cloud · ' + (cloudState.user.displayName || 'Akun Keluarga'));
@@ -4943,6 +4965,8 @@
           }
         } else {
           if (sidebarLabel) sidebarLabel.textContent = 'Sinkron Cloud';
+          if (topbarBtn) topbarBtn.classList.remove('connected');
+          if (topbarLabel) topbarLabel.textContent = cloudState.syncing ? 'Masuk...' : 'Cloud';
           title.textContent = 'Siap Pindah ke Database Cloud';
           desc.textContent = 'Saat ini tersimpan ' + state.transactions.length + ' transaksi dan ' + state.members.length + ' anggota di perangkat ini. Masuk dengan Google untuk memindahkan seluruh data ke cloud tanpa menghilangkan catatan lama.';
           if (signInBtn) {
@@ -5067,8 +5091,8 @@
         document.getElementById('sidebarThemeBtn').addEventListener('click', toggleTheme);
         document.getElementById('settingsThemeBtn').addEventListener('click', toggleTheme);
 
-        document.getElementById('sidebarCloudBtn').addEventListener('click', function () {
-          if (!cloudState.signedIn) {
+        function handleCloudQuickAction() {
+          if (cloudState.available && !cloudState.signedIn) {
             cloudState.syncing = true;
             renderCloudSyncUI();
             postCloudMessage({
@@ -5078,7 +5102,9 @@
           } else {
             setView('backup');
           }
-        });
+        }
+        document.getElementById('sidebarCloudBtn').addEventListener('click', handleCloudQuickAction);
+        document.getElementById('topbarCloudBtn').addEventListener('click', handleCloudQuickAction);
         document.getElementById('cloudSignInBtn').addEventListener('click', function () {
           cloudState.syncing = true;
           renderCloudSyncUI();
