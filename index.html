@@ -4,10 +4,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>KasBuku Keluarga — Rekapan Pemasukan &amp; Pengeluaran</title>
   <meta name="description" content="Aplikasi rekapan pemasukan dan pengeluaran keluarga dengan tampilan 3D modern, kelola anggota keluarga, dan pemetaan pengeluaran terbanyak dalam 1 file HTML.">
-  <meta name="theme-color" content="#070B14" id="themeColorMeta">
+  <meta name="theme-color" content="#EEF2F6" id="themeColorMeta">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="appleStatusBarMeta">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" id="appleStatusBarMeta">
   <meta name="apple-mobile-web-app-title" content="KasBuku">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230B192C'/%3E%3Cstop offset='100%25' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='112' fill='url(%23g)'/%3E%3Crect x='128' y='96' width='256' height='320' rx='28' fill='none' stroke='%23F8FAFC' stroke-width='26'/%3E%3Cline x1='184' y1='96' x2='184' y2='416' stroke='%23F8FAFC' stroke-width='22'/%3E%3Cline x1='228' y1='196' x2='332' y2='196' stroke='%2334D399' stroke-width='26' stroke-linecap='round'/%3E%3Cline x1='228' y1='264' x2='312' y2='264' stroke='%23F8FAFC' stroke-width='24' stroke-linecap='round'/%3E%3Cline x1='228' y1='332' x2='288' y2='332' stroke='%2394A3B8' stroke-width='22' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2231,13 +2231,17 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button type="button" class="theme-toggle-btn" id="sidebarCloudBtn" aria-label="Sinkronisasi Cloud Keluarga" style="display: flex;">
+          <span id="sidebarCloudLabel">Sinkron Cloud</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path></svg>
+        </button>
         <button type="button" class="theme-toggle-btn" id="sidebarInstallBtn" aria-label="Pasang sebagai aplikasi di perangkat" style="display: flex;">
           <span>Pasang Aplikasi</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>
         </button>
         <button type="button" class="theme-toggle-btn" id="sidebarThemeBtn" aria-label="Ubah tema tampilan">
-          <span id="sidebarThemeLabel">Mode Terang</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="sidebarThemeIcon"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>
+          <span id="sidebarThemeLabel">Mode Gelap</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" id="sidebarThemeIcon"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>
         </button>
       </div>
     </aside>
@@ -2295,7 +2299,7 @@
         <section class="view-section active" id="view-overview" aria-label="Ringkasan keuangan keluarga">
           <!-- Interactive 3D Family Wallet Card -->
           <div class="hero-stage">
-            <div class="wallet-3d-card" id="wallet3dCard"></div>
+            <div class="wallet-3d-card" id="wallet3dCard" style="--glare-x: 78%; --glare-y: 18%; transform: rotateX(0deg) rotateY(0deg);"></div>
           </div>
 
           <div class="grid-2">
@@ -2450,6 +2454,26 @@
 
         <!-- VIEW 4: EKSPOR, CADANGAN & SETELAN -->
         <section class="view-section" id="view-backup" aria-label="Ekspor data dan pengaturan aplikasi">
+          <article class="panel" id="cloudSyncCard">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Penyimpanan Cloud &amp; Migrasi Data</h2>
+                <p class="panel-subtitle" id="cloudSyncSubtitle">Pindahkan data dari perangkat ini ke database cloud tanpa menghapus catatan lama</p>
+              </div>
+            </div>
+            <div class="action-row">
+              <div class="action-row-info">
+                <div class="action-row-title" id="cloudSyncTitle">Siap Pindah ke Database Cloud</div>
+                <div class="action-row-desc" id="cloudSyncDesc">Saat ini tersimpan 25 transaksi dan 5 anggota di perangkat ini. Masuk dengan Google untuk memindahkan seluruh data ke cloud tanpa menghilangkan catatan lama.</div>
+              </div>
+              <div class="action-row-controls" id="cloudSyncControls">
+                <button type="button" class="btn btn-primary" id="cloudSignInBtn" style="display: inline-flex;">Masuk Google &amp; Pindahkan Data</button>
+                <button type="button" class="btn" id="cloudMigrateBtn" style="display: none;">Sinkronkan Data Lokal</button>
+                <button type="button" class="btn" id="cloudSignOutBtn" style="display: none;">Keluar Akun</button>
+              </div>
+            </div>
+          </article>
+
           <article class="panel" id="githubExportCard">
             <div class="panel-header">
               <div>
@@ -2545,7 +2569,7 @@
                   <option value="USD">USD ($)</option>
                   <option value="MYR">MYR (RM)</option>
                 </select>
-                <button type="button" class="btn" id="settingsThemeBtn">Beralih ke Mode Terang</button>
+                <button type="button" class="btn" id="settingsThemeBtn">Beralih ke Mode Gelap</button>
               </div>
             </div>
 
@@ -2775,7 +2799,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
         </button>
       </div>
-      <div class="modal-body" id="installModalBody"></div>
+      <div class="modal-body" id="installModalBody"><p style="margin: 0; color: var(--text-secondary);">Pasang KasBuku di Android agar tampil layar penuh tanpa bilah Chrome:</p><ol class="steps-list" style="margin-top: 4px;"><li>Pastikan menu <strong>Situs desktop</strong> di Chrome HP <strong>tidak dicentang</strong>.</li><li>Ketuk menu <strong>titik tiga (⋮)</strong> di pojok kanan atas Chrome.</li><li>Pilih <strong>Tambahkan ke layar utama</strong> atau <strong>Instal aplikasi</strong>.</li></ol></div>
       <div class="modal-foot">
         <button type="button" class="btn btn-primary" id="doneInstallModalBtn">Mengerti</button>
       </div>
@@ -3359,6 +3383,7 @@
         renderTransactionsView();
         renderFamilyView();
         renderSettingsControls();
+        renderCloudSyncUI();
       }
 
       function renderPeriodControls() {
@@ -4107,20 +4132,25 @@
 
         const memberId = getMemberById(state.formMemberId).id;
 
+        let savedTx = null;
+        const isUpdate = Boolean(id);
         if (id) {
           const idx = state.transactions.findIndex(function (t) { return t.id === id; });
           if (idx !== -1) {
-            state.transactions[idx] = { id, memberId, type: state.formType, amount, description, category, date, method, note };
+            savedTx = { id, memberId, type: state.formType, amount, description, category, date, method, note };
+            state.transactions[idx] = savedTx;
           }
           showToast('Transaksi berhasil diperbarui.');
         } else {
-          state.transactions.unshift({ id: createId('tx'), memberId, type: state.formType, amount, description, category, date, method, note });
+          savedTx = { id: createId('tx'), memberId, type: state.formType, amount, description, category, date, method, note };
+          state.transactions.unshift(savedTx);
           const txMonth = date.slice(0, 7);
           if (state.period !== 'all' && state.period !== txMonth) state.period = txMonth;
           showToast('Transaksi ' + getMemberById(memberId).name + ' berhasil dicatat.');
         }
 
         saveTransactions();
+        if (savedTx) syncTxSaveToCloud(savedTx, isUpdate);
         closeTxModal();
         renderAll();
       }
@@ -4140,18 +4170,23 @@
           return;
         }
 
+        let savedMember = null;
+        const isUpdate = Boolean(id);
         if (id) {
           const idx = state.members.findIndex(function (m) { return m.id === id; });
           if (idx !== -1) {
-            state.members[idx] = { id, name, role, color: state.memberFormColor, monthlyLimit };
+            savedMember = { id, name, role, color: state.memberFormColor, monthlyLimit };
+            state.members[idx] = savedMember;
           }
           showToast('Data anggota "' + name + '" diperbarui.');
         } else {
-          state.members.push({ id: createId('mem'), name, role, color: state.memberFormColor, monthlyLimit });
+          savedMember = { id: createId('mem'), name, role, color: state.memberFormColor, monthlyLimit };
+          state.members.push(savedMember);
           showToast('Anggota keluarga "' + name + '" ditambahkan.');
         }
 
         saveMembers();
+        if (savedMember) syncMemberSaveToCloud(savedMember, isUpdate);
         closeMemberModal();
         renderAll();
       }
@@ -4164,7 +4199,10 @@
         const target = state.members.find(function (m) { return m.id === id; });
         if (!target) return;
         const fallback = state.members.find(function (m) { return m.id !== id; });
-        const relatedCount = state.transactions.filter(function (t) { return t.memberId === id; }).length;
+        const relatedIds = state.transactions
+          .filter(function (t) { return t.memberId === id; })
+          .map(function (t) { return t.id; });
+        const relatedCount = relatedIds.length;
 
         openConfirm(
           'Hapus Anggota Keluarga',
@@ -4179,6 +4217,7 @@
             if (state.formMemberId === id) state.formMemberId = fallback.id;
             saveMembers();
             saveTransactions();
+            syncMemberDeleteToCloud(id, fallback.id, relatedIds);
             renderAll();
             showToast('Anggota "' + target.name + '" dihapus.');
           }
@@ -4188,8 +4227,10 @@
       function duplicateTransaction(id) {
         const src = state.transactions.find(function (t) { return t.id === id; });
         if (!src) return;
-        state.transactions.unshift(Object.assign({}, src, { id: createId('tx'), date: getTodayISO() }));
+        const dup = Object.assign({}, src, { id: createId('tx'), date: getTodayISO() });
+        state.transactions.unshift(dup);
         saveTransactions();
+        syncTxSaveToCloud(dup, false);
         renderAll();
         showToast('Transaksi berhasil diduplikat ke hari ini.');
       }
@@ -4204,6 +4245,7 @@
           function () {
             state.transactions = state.transactions.filter(function (t) { return t.id !== id; });
             saveTransactions();
+            syncTxDeleteToCloud(id);
             renderAll();
             showToast('Transaksi dihapus.');
           }
@@ -4349,6 +4391,7 @@
                   saveSettings();
                 }
                 saveTransactions();
+                syncReplaceAllToCloud();
                 renderAll();
                 showToast('Berhasil memulihkan ' + sanitizedTx.length + ' transaksi keluarga.');
               }
@@ -4775,6 +4818,229 @@
       }
 
       /* =====================================================================
+         Cloud Firestore Sync & Zero-Data-Loss LocalStorage Migration Bridge
+         ===================================================================== */
+      const cloudState = {
+        available: window.parent !== window,
+        authReady: false,
+        signedIn: false,
+        syncing: false,
+        user: null
+      };
+
+      function getCurrentWorkspacePayload() {
+        return {
+          members: state.members.slice(),
+          transactions: state.transactions.slice(),
+          settings: Object.assign({}, state.settings)
+        };
+      }
+
+      function postCloudMessage(msg) {
+        if (!cloudState.available) return;
+        try {
+          window.parent.postMessage(msg, window.location.origin);
+        } catch (err) {
+          /* ignore */
+        }
+      }
+
+      function syncTxSaveToCloud(tx, isUpdate) {
+        if (!cloudState.signedIn) return;
+        postCloudMessage({
+          type: 'KASBUKU_CLOUD_TX_SAVE',
+          tx: tx,
+          isUpdate: Boolean(isUpdate),
+          validMemberIds: state.members.map(function (m) { return m.id; })
+        });
+      }
+
+      function syncTxDeleteToCloud(txId) {
+        if (!cloudState.signedIn) return;
+        postCloudMessage({ type: 'KASBUKU_CLOUD_TX_DELETE', txId: txId });
+      }
+
+      function syncMemberSaveToCloud(member, isUpdate) {
+        if (!cloudState.signedIn) return;
+        postCloudMessage({
+          type: 'KASBUKU_CLOUD_MEMBER_SAVE',
+          member: member,
+          isUpdate: Boolean(isUpdate)
+        });
+      }
+
+      function syncMemberDeleteToCloud(memberId, fallbackMemberId, affectedTxIds) {
+        if (!cloudState.signedIn) return;
+        postCloudMessage({
+          type: 'KASBUKU_CLOUD_MEMBER_DELETE',
+          memberId: memberId,
+          fallbackMemberId: fallbackMemberId,
+          affectedTxIds: affectedTxIds || []
+        });
+      }
+
+      function syncSettingsToCloud() {
+        if (!cloudState.signedIn) return;
+        postCloudMessage({
+          type: 'KASBUKU_CLOUD_SETTINGS_SAVE',
+          settings: Object.assign({}, state.settings)
+        });
+      }
+
+      function syncClearTxToCloud() {
+        if (!cloudState.signedIn) return;
+        postCloudMessage({ type: 'KASBUKU_CLOUD_CLEAR_TX' });
+      }
+
+      function syncReplaceAllToCloud() {
+        if (!cloudState.signedIn) return;
+        postCloudMessage({
+          type: 'KASBUKU_CLOUD_REPLACE_ALL',
+          payload: getCurrentWorkspacePayload()
+        });
+      }
+
+      function renderCloudSyncUI() {
+        const card = document.getElementById('cloudSyncCard');
+        const title = document.getElementById('cloudSyncTitle');
+        const desc = document.getElementById('cloudSyncDesc');
+        const signInBtn = document.getElementById('cloudSignInBtn');
+        const migrateBtn = document.getElementById('cloudMigrateBtn');
+        const signOutBtn = document.getElementById('cloudSignOutBtn');
+        const sidebarBtn = document.getElementById('sidebarCloudBtn');
+        const sidebarLabel = document.getElementById('sidebarCloudLabel');
+        if (!card) return;
+
+        if (!cloudState.available) {
+          if (sidebarBtn) sidebarBtn.style.display = 'none';
+          title.textContent = 'Mode Penyimpanan Lokal Perangkat';
+          desc.textContent = 'Saat dibuka langsung dari file tunggal / GitHub Pages, data tersimpan di perangkat ini. Gunakan Cadangkan & Pulihkan JSON di bawah untuk memindahkan data ke aplikasi cloud.';
+          if (signInBtn) signInBtn.style.display = 'none';
+          if (migrateBtn) migrateBtn.style.display = 'none';
+          if (signOutBtn) signOutBtn.style.display = 'none';
+          return;
+        }
+
+        if (sidebarBtn) sidebarBtn.style.display = 'flex';
+
+        if (cloudState.signedIn && cloudState.user) {
+          const shortName = (cloudState.user.displayName || 'Cloud').split(' ')[0];
+          if (sidebarLabel) sidebarLabel.textContent = cloudState.syncing ? 'Menyinkronkan...' : ('Cloud · ' + shortName);
+          title.textContent = cloudState.syncing
+            ? 'Memindahkan & Menyinkronkan Data...'
+            : ('Terhubung ke Cloud · ' + (cloudState.user.displayName || 'Akun Keluarga'));
+          desc.textContent = cloudState.user.email
+            ? ('Akun ' + cloudState.user.email + ' aktif. Seluruh catatan (' + state.transactions.length + ' transaksi · ' + state.members.length + ' anggota) tersimpan aman di database cloud dan tersinkron otomatis.')
+            : 'Seluruh data keluarga tersimpan aman di database cloud.';
+          if (signInBtn) signInBtn.style.display = 'none';
+          if (migrateBtn) {
+            migrateBtn.style.display = 'inline-flex';
+            migrateBtn.disabled = cloudState.syncing;
+          }
+          if (signOutBtn) {
+            signOutBtn.style.display = 'inline-flex';
+            signOutBtn.disabled = cloudState.syncing;
+          }
+        } else {
+          if (sidebarLabel) sidebarLabel.textContent = 'Sinkron Cloud';
+          title.textContent = 'Siap Pindah ke Database Cloud';
+          desc.textContent = 'Saat ini tersimpan ' + state.transactions.length + ' transaksi dan ' + state.members.length + ' anggota di perangkat ini. Masuk dengan Google untuk memindahkan seluruh data ke cloud tanpa menghilangkan catatan lama.';
+          if (signInBtn) {
+            signInBtn.style.display = 'inline-flex';
+            signInBtn.disabled = cloudState.syncing;
+          }
+          if (migrateBtn) migrateBtn.style.display = 'none';
+          if (signOutBtn) signOutBtn.style.display = 'none';
+        }
+      }
+
+      function initCloudBridge() {
+        if (!cloudState.available) {
+          renderCloudSyncUI();
+          return;
+        }
+
+        window.addEventListener('message', function (event) {
+          if (event.origin !== window.location.origin || !event.data) return;
+          const msg = event.data;
+
+          if (msg.type === 'KASBUKU_CLOUD_AUTH') {
+            cloudState.authReady = Boolean(msg.authReady);
+            cloudState.signedIn = Boolean(msg.signedIn);
+            cloudState.syncing = Boolean(msg.syncing);
+            cloudState.user = msg.user || null;
+            renderCloudSyncUI();
+            return;
+          }
+
+          if (msg.type === 'KASBUKU_CLOUD_SYNCED') {
+            if (Array.isArray(msg.members) && msg.members.length) {
+              state.members = msg.members;
+              saveMembers();
+            }
+            if (Array.isArray(msg.transactions)) {
+              state.transactions = msg.transactions;
+              saveTransactions();
+            }
+            if (msg.settings && typeof msg.settings === 'object') {
+              state.settings = Object.assign({}, state.settings, msg.settings);
+              saveSettings();
+            }
+            cloudState.syncing = false;
+            renderAll();
+            renderCloudSyncUI();
+
+            const upM = Number(msg.uploadedMembersCount) || 0;
+            const upT = Number(msg.uploadedTxCount) || 0;
+            if (msg.announceToast) {
+              if (upM > 0 || upT > 0) {
+                showToast('Migrasi selesai! ' + upT + ' transaksi & ' + upM + ' anggota dipindahkan ke Cloud tanpa data hilang.');
+              } else {
+                showToast('Data Cloud sudah sinkron (' + state.transactions.length + ' transaksi tersimpan aman).');
+              }
+            }
+            return;
+          }
+
+          if (msg.type === 'KASBUKU_CLOUD_SNAPSHOT') {
+            let changed = false;
+            if (Array.isArray(msg.members) && msg.members.length) {
+              state.members = msg.members;
+              saveMembers();
+              changed = true;
+            }
+            if (Array.isArray(msg.transactions)) {
+              state.transactions = msg.transactions;
+              saveTransactions();
+              changed = true;
+            }
+            if (msg.settings && typeof msg.settings === 'object') {
+              state.settings = Object.assign({}, state.settings, msg.settings);
+              saveSettings();
+              changed = true;
+            }
+            if (changed) {
+              renderAll();
+              renderCloudSyncUI();
+            }
+            return;
+          }
+
+          if (msg.type === 'KASBUKU_CLOUD_ERROR') {
+            cloudState.syncing = false;
+            renderCloudSyncUI();
+            if (msg.message) showToast(msg.message);
+          }
+        });
+
+        renderCloudSyncUI();
+        postCloudMessage({
+          type: 'KASBUKU_CLOUD_INIT',
+          payload: getCurrentWorkspacePayload()
+        });
+      }
+
+      /* =====================================================================
          Event Binding
          ===================================================================== */
       function bindEvents() {
@@ -4795,10 +5061,51 @@
         function toggleTheme() {
           state.settings.theme = state.settings.theme === 'dark' ? 'light' : 'dark';
           saveSettings();
+          syncSettingsToCloud();
           applyTheme();
         }
         document.getElementById('sidebarThemeBtn').addEventListener('click', toggleTheme);
         document.getElementById('settingsThemeBtn').addEventListener('click', toggleTheme);
+
+        document.getElementById('sidebarCloudBtn').addEventListener('click', function () {
+          if (!cloudState.signedIn) {
+            cloudState.syncing = true;
+            renderCloudSyncUI();
+            postCloudMessage({
+              type: 'KASBUKU_CLOUD_SIGN_IN',
+              payload: getCurrentWorkspacePayload()
+            });
+          } else {
+            setView('backup');
+          }
+        });
+        document.getElementById('cloudSignInBtn').addEventListener('click', function () {
+          cloudState.syncing = true;
+          renderCloudSyncUI();
+          postCloudMessage({
+            type: 'KASBUKU_CLOUD_SIGN_IN',
+            payload: getCurrentWorkspacePayload()
+          });
+        });
+        document.getElementById('cloudMigrateBtn').addEventListener('click', function () {
+          cloudState.syncing = true;
+          renderCloudSyncUI();
+          postCloudMessage({
+            type: 'KASBUKU_CLOUD_MIGRATE_NOW',
+            payload: getCurrentWorkspacePayload()
+          });
+        });
+        document.getElementById('cloudSignOutBtn').addEventListener('click', function () {
+          openConfirm(
+            'Keluar dari Akun Cloud',
+            'Data terakhir tetap tersimpan sebagai salinan lokal di perangkat ini dan tetap aman di database cloud.',
+            'Keluar',
+            function () {
+              postCloudMessage({ type: 'KASBUKU_CLOUD_SIGN_OUT' });
+              showToast('Berhasil keluar dari akun cloud.');
+            }
+          );
+        });
 
         document.getElementById('periodPickerBtn').addEventListener('click', openPeriodModal);
         document.getElementById('closePeriodModalBtn').addEventListener('click', closePeriodModal);
@@ -4989,6 +5296,7 @@
           e.preventDefault();
           state.settings.monthlyBudget = parseFormattedNumber(document.getElementById('budgetAmountInput').value);
           saveSettings();
+          syncSettingsToCloud();
           closeBudgetModal();
           renderFamilyView();
           showToast('Target anggaran keluarga disimpan.');
@@ -5019,6 +5327,7 @@
         document.getElementById('currencySelect').addEventListener('change', function (e) {
           state.settings.currency = e.target.value;
           saveSettings();
+          syncSettingsToCloud();
           renderAll();
           showToast('Format mata uang diperbarui.');
         });
@@ -5033,6 +5342,7 @@
               state.period = getCurrentMonthKey();
               saveMembers();
               saveTransactions();
+              syncReplaceAllToCloud();
               renderAll();
               showToast('Data contoh keluarga dimuat.');
             }
@@ -5046,6 +5356,7 @@
             function () {
               state.transactions = [];
               saveTransactions();
+              syncClearTxToCloud();
               renderAll();
               showToast('Seluruh transaksi dibersihkan.');
             }
@@ -5079,6 +5390,7 @@
       renderAll();
       init3DWalletTilt();
       initPWAListeners();
+      initCloudBridge();
       prefetchRawSingleFileSource();
     })();
   </script>
